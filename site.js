@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    header.toggleAttribute("data-menu-open", !isOpen);
+    header.dataset.menuOpen = String(!isOpen);
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
     menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
   });
