@@ -31,6 +31,21 @@ document.addEventListener("DOMContentLoaded", () => {
   themeToggle.hidden = false;
 
   const header = document.querySelector(".site-header");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const closeMenu = () => {
+    header.removeAttribute("data-menu-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  };
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    header.toggleAttribute("data-menu-open", !isOpen);
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+  });
+  document.querySelectorAll("#main-navigation a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
   const menuSections = Array.from(document.querySelectorAll("nav a"), (link) => ({
     link,
     section: document.getElementById(link.hash.slice(1)),
@@ -92,6 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    closeMenu();
     for (const preview of document.querySelectorAll("[data-hover-preview]")) {
       closePreview(preview);
     }

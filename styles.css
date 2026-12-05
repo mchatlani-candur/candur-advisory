@@ -155,6 +155,7 @@ nav a::after {
 }
 nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--accent); }
 nav a[aria-current]::after { transform: scaleX(1); }
+.menu-toggle { display: none; }
 .header-actions { display: flex; align-items: center; gap: .55rem; }
 .theme-toggle, .header-linkedin {
   display: inline-flex;
@@ -380,6 +381,34 @@ textarea { resize: vertical; }
 }
 
 @media (max-width: 720px) {
+  .header-inner { grid-template-columns: 1fr auto auto; }
+  .menu-toggle {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--page);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .menu-toggle:hover, .menu-toggle:focus-visible { border-color: var(--accent); }
+  .menu-toggle span { width: 19px; height: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+  .site-header[data-menu-open="true"] .menu-toggle span:first-child { transform: translateY(7px) rotate(45deg); }
+  .site-header[data-menu-open="true"] .menu-toggle span:nth-child(2) { opacity: 0; }
+  .site-header[data-menu-open="true"] .menu-toggle span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .header-actions { grid-column: 3; grid-row: 1; }
+  nav { display: none; grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 0; padding-block: .4rem .65rem; }
+  .site-header[data-menu-open="true"] nav { display: flex; }
+  nav a { padding: .72rem .25rem; border-top: 1px solid var(--line); font-size: 1rem; }
+  nav a::after { display: none; }
   .hero-inner, .advisor-grid, .contact-grid, .featured-testimonials, .quote-grid { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(2rem, 9vw, 3rem); }
   .hero-proof { padding: 1.35rem 0 0; }
@@ -398,7 +427,7 @@ textarea { resize: vertical; }
 }
 
 @media (max-width: 370px) {
-  nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .site-header[data-menu-open="true"] nav { display: grid; grid-template-columns: 1fr; }
   .theme-toggle { font-size: .82rem; padding-right: .4rem; }
   .theme-reactor { width: 28px; height: 28px; }
   .form-grid { grid-template-columns: 1fr; }
