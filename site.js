@@ -134,6 +134,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  const experienceOpener = document.querySelector("#experience-opener");
+  const experienceDialog = document.querySelector("#experience-details");
+  if (experienceOpener && typeof experienceDialog?.showModal === "function") {
+    experienceOpener.addEventListener("click", () => {
+      experienceDialog.showModal();
+      experienceDialog.scrollTop = 0;
+    });
+    experienceDialog.addEventListener("close", () => experienceOpener.focus({ preventScroll: true }));
+    experienceOpener.hidden = false;
+  }
+
   const form = document.querySelector("#inquiry");
   if (!form) return;
   form.hidden = false;

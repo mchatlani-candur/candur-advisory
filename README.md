@@ -1,6 +1,6 @@
 # Candur Advisory
 
-A single-page static website built with HTML, CSS, and JavaScript. The menu links to sections on the page. Experience and additional testimonials expand inline using native disclosure controls, including without JavaScript. On small screens, JavaScript enables a collapsible navigation menu; navigation remains visible without JavaScript. Each service also has a preview that opens on mouse hover or by activating its heading.
+A single-page static website built with HTML, CSS, and JavaScript. The menu links to sections on the page. Explore Experience opens a centered dialog. Additional testimonials expand inline using a native disclosure control. On small screens, JavaScript enables a collapsible navigation menu; navigation remains visible without JavaScript. Each service also has a preview that opens on mouse hover or by activating its heading.
 
 ## Preview
 

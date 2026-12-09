@@ -307,6 +307,47 @@ nav a[aria-current]::after { transform: scaleX(1); }
 .inline-details > summary::after { content: "+"; font-size: 1.3em; text-decoration: none; }
 .inline-details[open] > summary::after { content: "−"; }
 .expanded-content { margin-top: 1.25rem; }
+html:has(.experience-dialog[open]) { overflow: hidden; }
+
+.experience-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(50rem, calc(100% - 1.5rem));
+  height: fit-content;
+  max-height: min(46rem, calc(100% - 2.5rem));
+  max-height: min(46rem, calc(100dvh - 2.5rem));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--page);
+  box-shadow: 0 24px 80px #071a2b44;
+}
+
+.experience-dialog::backdrop { background: #071a2b65; backdrop-filter: blur(6px); }
+.experience-dialog-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: .56rem clamp(1.2rem, 4.3vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+.experience-dialog-close {
+  min-height: 44px;
+  padding: .45rem 0;
+  border: 0;
+  color: var(--accent);
+  background: transparent;
+  font-weight: 650;
+}
+.experience-dialog-close:hover { text-decoration: underline; }
+.experience-dialog-content { padding: 1.75rem clamp(1.2rem, 4.3vw, 3rem) 2.5rem; }
+.experience-dialog-content > h2 { margin-bottom: 1.25rem; font-size: clamp(2rem, 4.4vw, 3.15rem); }
+
 .experience-detail-list article { padding-block: 1rem; border-top: 1px solid var(--line); }
 .experience-detail-list h3 { margin-bottom: .4rem; }
 .experience-detail-list p + p { margin-top: .75rem; }

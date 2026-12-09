@@ -6,8 +6,8 @@
   <meta name="description" content="Candur Advisory helps organizations pursue opportunities in nuclear energy through market strategy, technology commercialization, and complex project experience.">
   <title>Candur Advisory | Nuclear Energy Advisory</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js"></script>
+  <link rel="stylesheet" href="styles.css?v=experience-dialog">
+  <script src="site.js?v=experience-dialog"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -123,34 +123,7 @@
           <li>Championed and launched leading technology brands.</li>
           <li>Developed a customer community to strengthen customer engagement, loyalty and long-term relationships.</li>
         </ul>
-        <details class="inline-details" id="experience-details">
-          <summary class="explore-link">Explore experience</summary>
-          <div class="expanded-content">
-      <div class="experience-detail-list">
-        <article>
-          <h3>Market growth and international business</h3>
-          <p>Candur Advisory brings experience opening and growing nuclear technology markets across the Americas, Europe, the Middle East, Africa, and Asia. Michael has helped organizations assess market potential, identify customers and partners, develop local relationships, and navigate technical and commercial discussions through to contract award.</p>
-          <p>His experience includes markets such as Canada, the United States, Argentina, Brazil, China, Japan, South Korea, Switzerland, the United Arab Emirates, South Africa, and the United Kingdom.</p>
-        </article>
-        <article>
-          <h3>Technology commercialization</h3>
-          <p>Michael’s experience in technology commercialization spans market research, product development, competitive analysis, partner development, branding, licensing, and stakeholder engagement. He has helped connect technology with market needs and build the partnerships required to bring it forward.</p>
-          <p>His experience includes developing a leading power plant simulation technology brand and building a customer community to strengthen engagement and long-term relationships. He was also involved in commercializing the world’s first full-scale, simulator-integrated nuclear plant Digital Twin.</p>
-        </article>
-        <article>
-          <h3>Complex projects and business development</h3>
-          <p>Michael has worked across complex control system and power plant simulator projects in Canada, the United States, Germany, Ireland, and South Korea. His experience includes project management, subcontract management, new technology deployment, and first-of-a-kind projects.</p>
-          <p>Later, in business development roles, he provided strategic direction for expanding core capabilities into adjacent markets and helped guide product development to address market needs. He has also guided project execution plans with small modular reactor developers.</p>
-        </article>
-        <article>
-          <h3>Industry leadership and strategic transactions</h3>
-          <p>Michael has been a visible advocate for Canadian nuclear technology and the supply chain, representing Canadian capabilities across international markets. He has served on the boards of the Canadian Nuclear Association and the Organization of Canadian Nuclear Industries.</p>
-          <p>He has also contributed to strategic transactions in the nuclear and technology sectors, including business divestitures and the assessment of potential acquisitions.</p>
-        </article>
-      </div>
-
-          </div>
-        </details>
+        <button class="explore-link" id="experience-opener" type="button" aria-haspopup="dialog" aria-controls="experience-details" hidden>Explore experience <span aria-hidden="true">&nearr;</span></button>
       </div>
     </section>
 
@@ -282,6 +255,37 @@
     </div>
   </footer>
 
+
+  <dialog class="experience-dialog" id="experience-details" aria-labelledby="experience-dialog-title">
+    <form class="experience-dialog-bar" method="dialog">
+      <button class="experience-dialog-close" type="submit" autofocus><span aria-hidden="true">&larr;</span> Back to overview</button>
+    </form>
+    <div class="experience-dialog-content">
+      <h2 id="experience-dialog-title">Selected experience</h2>
+      <div class="experience-detail-list">
+        <article>
+          <h3>Market growth and international business</h3>
+          <p>Candur Advisory brings experience opening and growing nuclear technology markets across the Americas, Europe, the Middle East, Africa, and Asia. Michael has helped organizations assess market potential, identify customers and partners, develop local relationships, and navigate technical and commercial discussions through to contract award.</p>
+          <p>His experience includes markets such as Canada, the United States, Argentina, Brazil, China, Japan, South Korea, Switzerland, the United Arab Emirates, South Africa, and the United Kingdom.</p>
+        </article>
+        <article>
+          <h3>Technology commercialization</h3>
+          <p>Michael’s experience in technology commercialization spans market research, product development, competitive analysis, partner development, branding, licensing, and stakeholder engagement. He has helped connect technology with market needs and build the partnerships required to bring it forward.</p>
+          <p>His experience includes developing a leading power plant simulation technology brand and building a customer community to strengthen engagement and long-term relationships. He was also involved in commercializing the world’s first full-scale, simulator-integrated nuclear plant Digital Twin.</p>
+        </article>
+        <article>
+          <h3>Complex projects and business development</h3>
+          <p>Michael has worked across complex control system and power plant simulator projects in Canada, the United States, Germany, Ireland, and South Korea. His experience includes project management, subcontract management, new technology deployment, and first-of-a-kind projects.</p>
+          <p>Later, in business development roles, he provided strategic direction for expanding core capabilities into adjacent markets and helped guide product development to address market needs. He has also guided project execution plans with small modular reactor developers.</p>
+        </article>
+        <article>
+          <h3>Industry leadership and strategic transactions</h3>
+          <p>Michael has been a visible advocate for Canadian nuclear technology and the supply chain, representing Canadian capabilities across international markets. He has served on the boards of the Canadian Nuclear Association and the Organization of Canadian Nuclear Industries.</p>
+          <p>He has also contributed to strategic transactions in the nuclear and technology sectors, including business divestitures and the assessment of potential acquisitions.</p>
+        </article>
+      </div>
+    </div>
+  </dialog>
 
 </body>
 </html>
