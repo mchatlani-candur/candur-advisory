@@ -14,10 +14,10 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="Candur Advisory home">
-        <img class="logo-light" src="assets/candur.svg" width="156" height="58" alt="">
-        <img class="logo-dark" src="assets/candur-dark.svg" width="156" height="49" alt="">
+        <img class="logo-light" src="assets/candur.svg" width="1981" height="620" alt="">
+        <img class="logo-dark" src="assets/candur-dark.svg" width="1981" height="620" alt="">
       </a>
-      <nav aria-label="Main navigation">
+      <nav id="main-navigation" aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#experience">Experience</a>
         <a href="#advisor">About</a>
@@ -25,6 +25,9 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
+        <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
+          <span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span>
+        </button>
         <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
           <span class="theme-reactor" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -50,7 +53,7 @@
         </div>
         <aside class="hero-proof" aria-label="International experience">
           <p class="proof-stat"><strong>20+</strong> countries</p>
-          <p>Markets where founder Michael H. Chatlani helped secure contracts at CAE and L3Harris.</p>
+          <p>Markets where founder Michael Chatlani helped secure contracts at CAE and L3Harris.</p>
           <a href="#experience">Selected experience <span aria-hidden="true">↓</span></a>
         </aside>
       </div>
@@ -120,96 +123,9 @@
           <li>Championed and launched leading technology brands.</li>
           <li>Developed a customer community to strengthen customer engagement, loyalty and long-term relationships.</li>
         </ul>
-        <button class="explore-link" type="button" data-open-dialog="experience-details" aria-haspopup="dialog" hidden>Explore experience <span aria-hidden="true">↗</span></button>
-      </div>
-    </section>
-
-    <section id="advisor" class="section shell" aria-labelledby="advisor-title">
-      <p class="eyebrow">Founder &amp; Principal Advisor</p>
-      <h2 id="advisor-title">Michael H. Chatlani</h2>
-      <div class="advisor-grid">
-        <div>
-          <p>Michael is an experienced leader in nuclear power and simulation, with a record of advancing complex projects, building customer partnerships, and representing Canadian capabilities internationally. He brings a practical, collaborative approach and a strong commitment to helping people and organizations succeed.</p>
-          <p>A mechanical engineer, he spent nearly four decades at CAE and L3 MAPPS / L3Harris MAPPS in project management, marketing, and business development roles.</p>
-          <h3>What clients and peers value</h3>
-          <ul class="values-list">
-            <li><strong>Trusted customer partnerships.</strong> Customers describe Michael as a credible, committed partner who supports complex projects and lasting relationships.</li>
-            <li><strong>Leadership and mentorship.</strong> Colleagues highlight his ability to develop people, create opportunities, and lead by example.</li>
-            <li><strong>Industry perspective and advocacy.</strong> Industry peers recognize his contribution to nuclear simulation and his voice for Canadian capabilities.</li>
-          </ul>
-        </div>
-        <div class="portrait">
-          <img src="assets/michael-chatlani.jpg" alt="Michael H. Chatlani" width="630" height="624" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section id="testimonials" class="section tinted" aria-labelledby="testimonials-title">
-      <div class="shell">
-        <h2 id="testimonials-title">Testimonials</h2>
-        <div class="testimonials featured-testimonials">
-          <figure>
-            <blockquote>“Sales with credibility is a rare thing.”</blockquote>
-            <figcaption>John Brewer, Senior Manager, Training Projects, Ontario Power Generation</figcaption>
-          </figure>
-          <figure>
-            <blockquote>“The seeds of commitment for all of these projects came from Michael’s passion.”</blockquote>
-            <figcaption>Nigel Bowerman, Project Engineer, EDF Energy Sizewell B</figcaption>
-          </figure>
-        </div>
-        <button class="explore-link" type="button" data-open-dialog="testimonials-details" aria-haspopup="dialog" hidden>More testimonials <span aria-hidden="true">↗</span></button>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div class="shell">
-        <h2 id="contact-title">Let’s discuss an opportunity</h2>
-        <div class="contact-grid">
-          <div>
-            <address>
-              <strong>Candur Advisory Inc.</strong><br>
-              1333 Notre-Dame West, Unit 509<br>
-              Montreal, Quebec H3C 4J6<br>
-              Canada
-            </address>
-            <ul class="contact-links">
-              <li><a class="email" href="mailto:MChatlani@CandurAdvisory.com">MChatlani@CandurAdvisory.com</a></li>
-              <li><a href="https://www.linkedin.com/in/michael-chatlani-65966915/" target="_blank" rel="noopener noreferrer">Michael Chatlani on LinkedIn</a></li>
-            </ul>
-          </div>
-          <form id="inquiry" method="post" data-form-endpoint="" hidden>
-            <div class="form-grid">
-              <label>First and last name <input name="name" autocomplete="name" required maxlength="120"></label>
-              <label>Company or organization <input name="company" autocomplete="organization" maxlength="120"></label>
-              <label>Phone number <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-              <label>Email address <input name="email" type="email" autocomplete="email" required maxlength="150"></label>
-            </div>
-            <label>How can we assist you? <textarea name="message" rows="4" required maxlength="1500"></textarea></label>
-            <button class="button" type="submit"><span class="submit-label">Open email draft</span> <span aria-hidden="true">↗</span></button>
-            <p class="form-note">Opens your email app to send the inquiry.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <p>© 2026 Candur Advisory Inc. All rights reserved.</p>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
-
-  <dialog class="detail-dialog experience-dialog" id="experience-details" aria-labelledby="experience-dialog-title">
-    <div class="dialog-bar">
-      <div class="shell">
-        <form method="dialog">
-          <button class="dialog-close" type="submit" autofocus><span aria-hidden="true">←</span> Back to overview</button>
-        </form>
-      </div>
-    </div>
-    <div class="shell dialog-content">
-      <h2 id="experience-dialog-title">Selected experience</h2>
+        <details class="inline-details" id="experience-details">
+          <summary class="explore-link">Explore experience</summary>
+          <div class="expanded-content">
       <div class="experience-detail-list">
         <article>
           <h3>Market growth and international business</h3>
@@ -232,26 +148,51 @@
           <p>He has also contributed to strategic transactions in the nuclear and technology sectors, including business divestitures and the assessment of potential acquisitions.</p>
         </article>
       </div>
-    </div>
-  </dialog>
 
-  <dialog class="detail-dialog" id="testimonials-details" aria-labelledby="testimonials-dialog-title">
-    <div class="dialog-bar">
-      <div class="shell">
-        <form method="dialog">
-          <button class="dialog-close" type="submit" autofocus><span aria-hidden="true">←</span> Back to overview</button>
-        </form>
+          </div>
+        </details>
       </div>
-    </div>
-    <div class="shell dialog-content">
-      <h2 id="testimonials-dialog-title">Testimonials</h2>
+    </section>
+
+    <section id="advisor" class="section shell" aria-labelledby="advisor-title">
+      <p class="eyebrow">Founder &amp; Principal Advisor</p>
+      <h2 id="advisor-title">Michael H. Chatlani</h2>
+      <div class="advisor-grid">
+        <div>
+          <p>Michael is an experienced leader in nuclear power and simulation, with a record of advancing complex projects, building customer partnerships, and representing Canadian capabilities internationally. He brings a practical, collaborative approach and a strong commitment to helping people and organizations succeed.</p>
+          <p>A mechanical engineer, he spent nearly four decades at CAE and L3 MAPPS / L3Harris MAPPS in project management, marketing, and business development roles.</p>
+          <h3>What clients and peers value</h3>
+          <ul class="values-list">
+            <li><strong>Trusted customer partnerships.</strong> Customers describe Michael as a credible, committed partner who supports complex projects and lasting relationships.</li>
+            <li><strong>Leadership and mentorship.</strong> Colleagues highlight his ability to develop people, create opportunities, and lead by example.</li>
+            <li><strong>Industry perspective and advocacy.</strong> Industry peers recognize his contribution to nuclear simulation and his voice for Canadian capabilities.</li>
+          </ul>
+        </div>
+        <div class="portrait">
+          <img src="assets/michael-chatlani.jpg" alt="Michael H. Chatlani" width="480" height="489" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section tinted" aria-labelledby="testimonials-title">
+      <div class="shell">
+        <h2 id="testimonials-title">Testimonials</h2>
+        <div class="testimonials featured-testimonials">
+          <figure>
+            <blockquote>“The seeds of commitment for all of these projects came from Michael’s passion.”</blockquote>
+            <figcaption>Nigel Bowerman, Project Engineer, EDF Energy Sizewell B</figcaption>
+          </figure>
+          <figure>
+            <blockquote>“Your contribution to the advancement of nuclear simulation technology is evident in the many milestones you have helped achieve over the years.”</blockquote>
+            <figcaption>Matjaz Zvar, Project Manager &amp; Former Training Manager, Nuklearna Elektrarna Krško</figcaption>
+          </figure>
+        </div>
+        <details class="inline-details" id="testimonials-details">
+          <summary class="explore-link">More testimonials</summary>
+          <div class="expanded-content">
       <section class="quote-group">
         <h3>Customers</h3>
         <div class="quote-grid">
-          <figure>
-            <blockquote>“Sales with credibility is a rare thing.”</blockquote>
-            <figcaption>John Brewer, Senior Manager, Training Projects, Ontario Power Generation</figcaption>
-          </figure>
           <figure>
             <blockquote>“The seeds of commitment for all of these projects came from Michael’s passion.”</blockquote>
             <figcaption>Nigel Bowerman, Project Engineer, EDF Energy Sizewell B</figcaption>
@@ -296,7 +237,51 @@
           </figure>
         </div>
       </section>
+
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="shell">
+        <h2 id="contact-title">Let’s discuss an opportunity</h2>
+        <div class="contact-grid">
+          <div>
+            <address>
+              <strong>Candur Advisory Inc.</strong><br>
+              1333 Notre-Dame West, Unit 509<br>
+              Montreal, Quebec H3C 4J6<br>
+              Canada
+            </address>
+            <ul class="contact-links">
+              <li><a class="email" href="mailto:MChatlani@CandurAdvisory.com">MChatlani@CandurAdvisory.com</a></li>
+              <li><a href="https://www.linkedin.com/in/michael-chatlani-65966915/" target="_blank" rel="noopener noreferrer">Michael Chatlani on LinkedIn</a></li>
+            </ul>
+          </div>
+          <form id="inquiry" method="post" data-form-endpoint="" hidden>
+            <div class="form-grid">
+              <label>First and last name <input name="name" autocomplete="name" required maxlength="120"></label>
+              <label>Company or organization <input name="company" autocomplete="organization" maxlength="120"></label>
+              <label>Phone number <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+              <label>Email address <input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+            </div>
+            <label>How can we assist you? <textarea name="message" rows="4" required maxlength="1500"></textarea></label>
+            <button class="button" type="submit"><span class="submit-label">Open email draft</span> <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Opens your email app to send the inquiry.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 Candur Advisory Inc. All rights reserved.</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
-  </dialog>
+  </footer>
+
+
 </body>
 </html>

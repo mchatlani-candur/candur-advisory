@@ -30,6 +30,43 @@ document.addEventListener("DOMContentLoaded", () => {
   syncToggle();
   themeToggle.hidden = false;
 
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector("#main-navigation");
+  const compactHeader = window.matchMedia("(max-width: 880px)");
+  const closeMenu = (restoreFocus = false) => {
+    if (restoreFocus && navigation.contains(document.activeElement)) menuToggle.focus();
+    menuToggle.setAttribute("aria-expanded", "false");
+    navigation.hidden = compactHeader.matches;
+  };
+  const syncMenuLayout = () => {
+    if (!compactHeader.matches && document.activeElement === menuToggle) {
+      navigation.querySelector("a").focus();
+    }
+    menuToggle.hidden = !compactHeader.matches;
+    closeMenu(true);
+  };
+  menuToggle.addEventListener("click", () => {
+    const expanded = menuToggle.getAttribute("aria-expanded") !== "true";
+    menuToggle.setAttribute("aria-expanded", String(expanded));
+    navigation.hidden = !expanded;
+  });
+  navigation.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !compactHeader.matches) return;
+    closeMenu();
+    const destination = document.querySelector(link.hash);
+    destination.setAttribute("tabindex", "-1");
+    destination.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+  compactHeader.addEventListener("change", syncMenuLayout);
+  syncMenuLayout();
+
   const header = document.querySelector(".site-header");
   const menuSections = Array.from(document.querySelectorAll("nav a"), (link) => ({
     link,
@@ -96,16 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
       closePreview(preview);
     }
   });
-
-  for (const opener of document.querySelectorAll("[data-open-dialog]")) {
-    const dialog = document.getElementById(opener.dataset.openDialog);
-    opener.addEventListener("click", () => {
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    });
-    dialog.addEventListener("close", () => opener.focus({ preventScroll: true }));
-    opener.hidden = false;
-  }
 
   const form = document.querySelector("#inquiry");
   if (!form) return;

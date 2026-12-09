@@ -1,6 +1,6 @@
 # Candur Advisory
 
-A single-page static website built with HTML, CSS, and JavaScript. The menu links to sections on the page. Experience opens in a centered panel over the blurred page. Testimonials open in a full-page overlay. Each service also has a preview that opens on mouse hover or by activating its heading.
+A single-page static website built with HTML, CSS, and JavaScript. The menu links to sections on the page. Experience and additional testimonials expand inline using native disclosure controls, including without JavaScript. On small screens, JavaScript enables a collapsible navigation menu; navigation remains visible without JavaScript. Each service also has a preview that opens on mouse hover or by activating its heading.
 
 ## Preview
 
@@ -49,4 +49,22 @@ Replace `YOUR-GITHUB-OWNER` with the repository owner. For a project site, the `
 
 ## Images
 
-The logos and Michael H. Chatlani portrait come from the supplied materials.
+The header uses unmodified official SVGs supplied in `/Users/chatlani/Documents/Candur Website/Logo/Stacked Left/`:
+
+- `candur_stacked_left.svg` → `assets/candur.svg` for light backgrounds.
+- `candur_stacked_left_light.svg` → `assets/candur-dark.svg` for dark backgrounds (the supplied colored light artwork, not the all-white variant).
+
+The official artwork retains navy `#18364A`, forest green `#4F7D5B`, and slate `#64717A`. Interface text uses the existing darker green for contrast, with lighter theme variants in dark mode.
+
+The portrait is the original `web crop square.jpg` attachment (without outline) from Michael’s December 8, 2026 email, “Photo for the website.” Its intrinsic dimensions are 480 × 489; no additional cropping or image processing was applied.
+
+## Pending live domain and HTTPS configuration
+
+Local changes do not fix DNS routing or provision certificates. Before publication:
+
+- Inspect the authoritative DNS and GitHub Pages custom-domain settings for `canduradvisory.com` and `www.canduradvisory.com`.
+- Remove conflicting parking/forwarding or web records for these hosts only, including obsolete A/AAAA records. Preserve Microsoft email MX, SPF, DKIM, DMARC and verification records.
+- Follow the custom-domain procedure above, wait for DNS checks and certificate issuance, then enable Enforce HTTPS.
+- Verify HTTP redirects to HTTPS, both hostnames reach the site, the certificate is valid, and no GoDaddy parking page appears. Recheck on an iPhone using cellular data and Wi-Fi.
+
+Analytics and contact-form implementation are unchanged by this local update.
