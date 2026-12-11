@@ -228,7 +228,7 @@ nav a[aria-current]::after { transform: scaleX(1); }
 .audience { background: var(--tint); border-block: 1px solid var(--line); }
 .audience-inner { padding-block: 1.65rem; }
 .audience h2 { margin-bottom: clamp(1.2rem, 2.8vw, 2rem); }
-.audience-list { display: grid; grid-template-columns: 1fr .75fr 1fr 1.6fr; gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
+.audience-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
 .audience-list li { border-left: 1px solid var(--line); padding-left: 1.15rem; font-size: 1rem; line-height: 1.45; }
 .audience-list li:first-child { border-left: 0; padding-left: 0; }
 
