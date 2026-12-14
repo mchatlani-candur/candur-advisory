@@ -553,3 +553,13 @@ textarea { resize: vertical; }
 }
 .energy-banner::before { left: calc(33.333% - 1.5px); }
 .energy-banner::after { left: calc(66.666% - 1.5px); }
+
+
+/* Cover the full antialiased photo seams with the active page color. */
+.energy-banner::before,
+.energy-banner::after {
+  width: 10px;
+  z-index: 10;
+}
+.energy-banner::before { left: calc(33.333% - 5px); }
+.energy-banner::after { left: calc(66.666% - 5px); }
