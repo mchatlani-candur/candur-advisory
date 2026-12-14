@@ -533,3 +533,6 @@ textarea { resize: vertical; }
   outline: 2px solid #8ed0f4;
   outline-offset: -3px;
 }
+
+.energy-banner { aspect-ratio: 3 / 1; }
+.energy-banner img { height: 100%; object-fit: cover; object-position: center; }
