@@ -538,3 +538,18 @@ textarea { resize: vertical; }
 .energy-banner img { height: 100%; object-fit: cover; object-position: center; }
 
 .energy-banner img { position: absolute; inset: 0; }
+
+
+.energy-banner::before,
+.energy-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--page);
+  pointer-events: none;
+  z-index: 1;
+}
+.energy-banner::before { left: calc(33.333% - 1.5px); }
+.energy-banner::after { left: calc(66.666% - 1.5px); }
