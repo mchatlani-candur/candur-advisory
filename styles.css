@@ -493,3 +493,43 @@ textarea { resize: vertical; }
     .service-preview[open]::details-content { block-size: auto; }
   }
 }
+
+
+/* Responsive full width industry banner */
+.energy-banner {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #18364a;
+}
+.energy-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.banner-credit-link {
+  position: absolute;
+  bottom: 0;
+  width: 33.333%;
+  height: 5%;
+  z-index: 1;
+}
+.banner-credit-link:nth-of-type(1) { left: 0; }
+.banner-credit-link:nth-of-type(2) { left: 33.333%; }
+.banner-credit-link:nth-of-type(3) { left: 66.666%; }
+.banner-credit-link span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.banner-credit-link:focus-visible {
+  outline: 2px solid #8ed0f4;
+  outline-offset: -3px;
+}
