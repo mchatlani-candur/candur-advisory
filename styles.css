@@ -536,3 +536,5 @@ textarea { resize: vertical; }
 
 .energy-banner { aspect-ratio: 3 / 1; }
 .energy-banner img { height: 100%; object-fit: cover; object-position: center; }
+
+.energy-banner img { position: absolute; inset: 0; }
