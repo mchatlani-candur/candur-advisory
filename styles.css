@@ -592,3 +592,14 @@ textarea { resize: vertical; }
 .quote-grid { grid-auto-rows: minmax(22rem, 1fr); }
 .featured-testimonials figcaption { height: 4.5rem; flex: 0 0 4.5rem; }
 .quote-grid figcaption { height: 7rem; flex: 0 0 7rem; }
+
+
+/* Featured testimonials: bring signatures closer and match body text size. */
+.featured-testimonials figure { min-height: 0; }
+.featured-testimonials figcaption {
+  margin-top: .5rem;
+  padding-top: .35rem;
+  height: auto;
+  flex: 0 0 auto;
+  font-size: 1.125rem;
+}
