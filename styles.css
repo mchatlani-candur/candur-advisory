@@ -603,3 +603,10 @@ textarea { resize: vertical; }
   flex: 0 0 auto;
   font-size: 1.125rem;
 }
+
+
+/* Featured quotes: align signature rules without extra space below them. */
+.featured-testimonials { grid-auto-rows: auto; }
+.featured-testimonials figure { min-height: 0; }
+.featured-testimonials blockquote { flex: 1 1 auto; }
+.featured-testimonials figcaption { margin-top: .5rem; }
