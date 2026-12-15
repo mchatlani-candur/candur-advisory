@@ -360,7 +360,7 @@ html:has(.experience-dialog[open]) { overflow: hidden; }
   border-radius: 4px;
 }
 .quote-group + .quote-group { margin-top: 2.2rem; }
-.quote-group h3 { margin-bottom: .85rem; font-size: 1.22rem; }
+.quote-group h3 { margin-bottom: .85rem; font-size: 1.18rem; }
 .quote-grid figure { display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; background: var(--tint); }
 .quote-grid figcaption { border-top: 1px solid var(--line); padding-top: .75rem; }
 
@@ -587,11 +587,11 @@ textarea { resize: vertical; }
 
 /* Keep signature rules level across cards. */
 .testimonials figure,
-.quote-grid figure { min-height: 22rem; }
+.quote-grid figure { min-height: 18rem; }
 .featured-testimonials { grid-auto-rows: minmax(18rem, 1fr); }
-.quote-grid { grid-auto-rows: minmax(22rem, 1fr); }
+.quote-grid { grid-auto-rows: minmax(18rem, 1fr); }
 .featured-testimonials figcaption { height: 4.5rem; flex: 0 0 4.5rem; }
-.quote-grid figcaption { height: 7rem; flex: 0 0 7rem; }
+.quote-grid figcaption { height: 5rem; flex: 0 0 5rem; }
 
 
 /* Featured testimonials: bring signatures closer and match body text size. */
