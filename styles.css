@@ -583,3 +583,12 @@ textarea { resize: vertical; }
   border-top: 1px solid var(--line);
   color: var(--accent);
 }
+
+
+/* Keep signature rules level across cards. */
+.testimonials figure,
+.quote-grid figure { min-height: 22rem; }
+.featured-testimonials { grid-auto-rows: minmax(18rem, 1fr); }
+.quote-grid { grid-auto-rows: minmax(22rem, 1fr); }
+.featured-testimonials figcaption { height: 4.5rem; flex: 0 0 4.5rem; }
+.quote-grid figcaption { height: 7rem; flex: 0 0 7rem; }
