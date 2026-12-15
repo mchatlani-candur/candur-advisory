@@ -610,3 +610,8 @@ textarea { resize: vertical; }
 .featured-testimonials figure { min-height: 0; }
 .featured-testimonials blockquote { flex: 1 1 auto; }
 .featured-testimonials figcaption { margin-top: .5rem; }
+
+/* Align featured testimonial signatures on one baseline. */
+.featured-testimonials figure { display: flex; flex-direction: column; min-height: 0; }
+.featured-testimonials blockquote { flex: 1 1 auto; }
+.featured-testimonials figcaption { margin-top: .5rem; }
