@@ -8,18 +8,11 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000` from this d
 
 ## Contact and LinkedIn
 
-The inquiry form currently opens a prepared draft in the visitor’s email app. GitHub Pages can host the form, and a separate endpoint can accept the submission and deliver it to Michael's inbox. Either service below works with the existing form.
-
-| Service | Setup |
-| --- | --- |
-| Web3Forms | Request a Form ID at `MChatlani@CandurAdvisory.com`. Set `data-form-endpoint` on the inquiry form in `index.html` to `https://api.web3forms.com/submit/YOUR_FORM_ID`. |
-| Formspree | Create a form and verify `MChatlani@CandurAdvisory.com` as the notification address. Set `data-form-endpoint` to the Formspree form URL. |
-
-With either endpoint configured, the button becomes **Send message**. Verify delivery with a test inquiry from the published site. Mailbox forwarding can separately pass incoming mail to another inbox.
+The contact form in `index.html` posts directly to Formspree and works without JavaScript. Manage delivery to `MChatlani@CandurAdvisory.com` in the Formspree dashboard. The visitor’s email field supplies the reply-to address.
 
 Both LinkedIn links in `index.html` currently use Michael’s personal profile. Replace both URLs when the company page is ready and update the link labels to name Candur Advisory.
 
-[Web3Forms API reference](https://docs.web3forms.com/getting-started/api-reference) · [Formspree HTML integration](https://help.formspree.io/articles/building-your-form/building-an-html-form)
+[Formspree HTML integration](https://help.formspree.io/articles/building-your-form/building-an-html-form)
 
 ## Publish on GitHub Pages
 

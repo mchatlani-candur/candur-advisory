@@ -7,7 +7,7 @@
   <title>Candur Advisory | Energy Sector Advisory</title>
   <link rel="icon" href="assets/favicon.svg?v=ec08a29" type="image/svg+xml">
           <link rel="stylesheet" href="styles.css?v=testimonial-cards-v2v3"><link rel="stylesheet" href="styles.css?v=testimonial-cards-v4">
-      <script src="site.js?v=experience-dialog"></script>
+      <script src="site.js?v=formspree-1"></script>
       
 </head>
 <body id="top">
@@ -242,16 +242,17 @@
               <li><a href="https://www.linkedin.com/company/candur-advisory/" target="_blank" rel="noopener noreferrer">Candur Advisory on LinkedIn</a></li>
             </ul>
           </div>
-          <form id="inquiry" method="post" data-form-endpoint="" hidden>
+          <form id="inquiry" action="https://formspree.io/f/mkjbrqaq" method="post">
             <div class="form-grid">
               <label>First and last name <input name="name" autocomplete="name" required maxlength="120"></label>
-              <label>Company or organization <input name="company" autocomplete="organization" maxlength="120"></label>
-              <label>Phone number <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
               <label>Email address <input name="email" type="email" autocomplete="email" required maxlength="150"></label>
             </div>
-            <label>How can we assist you? <textarea name="message" rows="4" required maxlength="1500"></textarea></label>
-            <button class="button" type="submit"><span class="submit-label">Open email draft</span> <span aria-hidden="true">↗</span></button>
-            <p class="form-note">Opens your email app to send the inquiry.</p>
+            <label>Title or role <input name="title" autocomplete="organization-title" maxlength="120"></label>
+            <label>Message <textarea name="message" rows="4" required maxlength="1500" aria-describedby="inquiry-guidance"></textarea></label>
+            <p id="inquiry-guidance" class="form-note">A general topic is enough for Michael to follow up. Please reserve sensitive or restricted details for your organization’s approved channel.</p>
+            <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+            <button class="button" type="submit">Send email <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Formspree processes this inquiry for Candur Advisory.</p>
           </form>
         </div>
       </div>

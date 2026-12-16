@@ -144,33 +144,4 @@ document.addEventListener("DOMContentLoaded", () => {
     experienceDialog.addEventListener("close", () => experienceOpener.focus({ preventScroll: true }));
     experienceOpener.hidden = false;
   }
-
-  const form = document.querySelector("#inquiry");
-  if (!form) return;
-  form.hidden = false;
-
-  // Set a verified form endpoint in index.html to enable direct delivery.
-  const endpoint = form.dataset.formEndpoint.trim();
-  const isFormspree = /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint);
-  const isWeb3Forms = /^https:\/\/api\.web3forms\.com\/submit\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(endpoint);
-  if (isFormspree || isWeb3Forms) {
-    form.action = endpoint;
-    form.querySelector(".submit-label").textContent = "Send message";
-    form.querySelector(".form-note").hidden = true;
-    return;
-  }
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const fields = new FormData(form);
-    const body = [
-      `Name: ${fields.get("name")}`,
-      `Company or organization: ${fields.get("company")}`,
-      `Phone: ${fields.get("phone")}`,
-      `Email: ${fields.get("email")}`,
-      "",
-      fields.get("message"),
-    ].join("\r\n");
-    window.location.href = `mailto:MChatlani@CandurAdvisory.com?subject=Candur%20Advisory%20inquiry&body=${encodeURIComponent(body)}`;
-  });
 });
