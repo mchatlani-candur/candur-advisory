@@ -168,8 +168,8 @@ nav a[aria-current]::after { transform: scaleX(1); }
 .theme-toggle { gap: .45rem; padding: .25rem .65rem .25rem .3rem; font-size: .93rem; font-weight: 650; white-space: nowrap; }
 .theme-toggle:hover, .header-linkedin:hover { background: var(--tint); border-color: var(--accent); }
 .theme-reactor { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 100%; color: var(--accent); background: var(--tint); }
-.theme-toggle[aria-pressed="true"] .theme-reactor { background: var(--accent); color: var(--page); }
-.theme-toggle[aria-pressed="true"] .reactor-rays { opacity: .5; }
+.theme-toggle[data-current-theme="dark"] .theme-reactor { background: var(--accent); color: var(--page); }
+.theme-toggle[data-current-theme="dark"] .reactor-rays { opacity: .5; }
 .header-linkedin { width: 44px; text-decoration: none; }
 .header-linkedin span { display: grid; place-items: center; width: 1.18rem; height: 1.18rem; border-radius: 2px; background: var(--ink); color: var(--page); font: 700 .9rem/1 Arial, sans-serif; }
 

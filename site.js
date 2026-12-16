@@ -14,7 +14,12 @@ try {
 document.addEventListener("DOMContentLoaded", () => {
   const themeToggle = document.querySelector(".theme-toggle");
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
-  const syncToggle = () => themeToggle.setAttribute("aria-pressed", String(isDark()));
+  const themeLabel = themeToggle.querySelector(".theme-label");
+  const syncToggle = () => {
+    const dark = isDark();
+    themeLabel.textContent = dark ? "Light mode" : "Dark mode";
+    themeToggle.dataset.currentTheme = dark ? "dark" : "light";
+  };
 
   themeToggle.addEventListener("click", () => {
     root.dataset.theme = isDark() ? "light" : "dark";
