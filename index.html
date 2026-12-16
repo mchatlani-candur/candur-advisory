@@ -6,7 +6,7 @@
   <meta name="description" content="Candur Advisory helps organizations pursue opportunities in nuclear energy through market strategy, technology commercialization, and complex project experience.">
   <title>Candur Advisory | Energy Sector Advisory</title>
   <link rel="icon" href="assets/favicon.svg?v=ec08a29" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=theme-switch-1">
+  <link rel="stylesheet" href="styles.css?v=mobile-header-1">
   <script src="site.js?v=theme-switch-1"></script>
       
 </head>
@@ -15,8 +15,14 @@
       <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="Candur Advisory home">
-        <img class="logo-light" src="assets/candur.svg" width="1981" height="620" alt="">
-        <img class="logo-dark" src="assets/candur-dark.svg" width="1981" height="620" alt="">
+        <picture class="logo-light">
+          <source media="(max-width: 880px)" srcset="assets/candur.svg#wordmark" width="1100" height="415">
+          <img src="assets/candur.svg" width="1981" height="620" alt="">
+        </picture>
+        <picture class="logo-dark">
+          <source media="(max-width: 880px)" srcset="assets/candur-dark.svg#wordmark" width="1100" height="415">
+          <img src="assets/candur-dark.svg" width="1981" height="620" alt="">
+        </picture>
       </a>
       <nav id="main-navigation" aria-label="Main navigation">
         <a href="#services">Services</a>
@@ -43,16 +49,21 @@
       </div>
     </div>
   </header>
-      <figure class="energy-banner">
-      <img src="energy-sector-banner-v8.jpg" width="3840" height="1280" alt="Arrow Lakes hydroelectric dam, Embalse nuclear power station, and a North Sea offshore platform, with subtle digital network overlays." fetchpriority="high">
-    </figure>
-
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-scene">
+        <img class="hero-photo" src="energy-sector-banner-v8.jpg" width="3840" height="1280" fetchpriority="high" alt="Arrow Lakes hydroelectric dam, Embalse nuclear power station, and a North Sea offshore platform.">
+        <div class="shell hero-heading">
+          <svg class="hero-traces" viewBox="0 0 144 30" fill="none" stroke-width="2" aria-hidden="true" focusable="false">
+            <g stroke="currentColor"><path d="M1 20h40L58 3h73"/><circle cx="134" cy="3" r="2.5"/></g>
+            <g stroke="#acf1c6"><path d="M31 27h30l11-11h30"/><circle cx="105" cy="16" r="2.5"/></g>
+          </svg>
+          <h1 id="hero-title"><span>Business Advisory</span> for the energy sector</h1>
+        </div>
+      </div>
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <h1 id="hero-title"><span>Business Advisory</span> for the energy sector</h1>
           <p>Candur Advisory helps organizations enter nuclear markets, bring technologies to customers, and move complex projects forward. We draw on longstanding industry relationships and firsthand experience working with utilities, technology companies, and project teams.</p>
           <a class="button" href="#contact">Discuss an opportunity <span aria-hidden="true">↓</span></a>
         </div>
@@ -66,13 +77,15 @@
 
     <section class="audience" aria-labelledby="audience-title">
       <div class="shell audience-inner">
-        <h2 id="audience-title">Who we advise</h2>
-        <ul class="audience-list">
-          <li>Utilities and plant operators</li>
-          <li>Energy project developers</li>
-          <li>Technology suppliers</li>
-          <li>Investors and public-sector organizations</li>
-        </ul>
+        <div>
+          <h2 id="audience-title">Who we advise</h2>
+          <ul class="audience-list">
+            <li>Utilities and plant operators</li>
+            <li>Energy project developers</li>
+            <li>Technology suppliers</li>
+            <li>Investors and public-sector organizations</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -246,8 +259,9 @@
             <div class="form-grid">
               <label>First and last name <input name="name" autocomplete="name" required maxlength="120"></label>
               <label>Email address <input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+              <label>Phone number (optional) <input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+              <label>Title or role <input name="title" autocomplete="organization-title" maxlength="120"></label>
             </div>
-            <label>Title or role <input name="title" autocomplete="organization-title" maxlength="120"></label>
             <label>Message <textarea name="message" rows="4" required maxlength="1500" aria-describedby="inquiry-guidance"></textarea></label>
             <p id="inquiry-guidance" class="form-note">A general topic is enough for Michael to follow up. Please reserve sensitive or restricted details for your organization’s approved channel.</p>
             <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
