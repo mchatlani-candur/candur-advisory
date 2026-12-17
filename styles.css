@@ -428,8 +428,8 @@ textarea { resize: vertical; }
   .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .menu-toggle { display: inline-flex; }
   .header-actions { grid-column: 2; grid-row: 1; }
-  nav { grid-column: 1 / -1; grid-row: 3; flex-wrap: wrap; gap: .06rem clamp(.6rem, 2.6vw, 1.45rem); padding-block: .5rem; }
-  nav a { font-size: .96rem; }
+  nav { grid-column: 2; grid-row: 2; flex-direction: column; align-items: flex-start; gap: .06rem; padding-block: .5rem; }
+  nav a { display: flex; align-items: center; min-height: 44px; font-size: .96rem; }
 }
 
 @media (max-width: 720px) {
@@ -446,7 +446,7 @@ textarea { resize: vertical; }
   .header-inner { grid-template-columns: 1fr; gap: .6rem; }
   .header-actions { grid-column: 1; grid-row: 2; justify-content: space-between; }
   .header-actions { gap: .35rem; }
-  nav { column-gap: .43rem; }
+  nav { grid-column: 1; grid-row: 3; }
   nav a { font-size: .91rem; }
 }
 
@@ -455,7 +455,6 @@ textarea { resize: vertical; }
 }
 
 @media (max-width: 370px) {
-  nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
   .footer-inner { flex-direction: column; }
 }
 
