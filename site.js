@@ -12,6 +12,33 @@ try {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const policyLanguage = document.querySelector(".policy-language");
+  if (policyLanguage) {
+    const languageButtons = policyLanguage.querySelectorAll("button");
+    const policies = document.querySelectorAll(".policy-text");
+    const homeLink = document.querySelector(".policy-home-label");
+
+    function showPolicy(language) {
+      root.lang = language;
+      policyLanguage.setAttribute("aria-label", language === "fr" ? "Langue de la politique" : "Policy language");
+      homeLink.textContent = language === "fr" ? "Accueil" : "Home";
+      for (const policy of policies) {
+        policy.hidden = policy.lang !== language;
+        if (!policy.hidden) document.title = `${policy.querySelector("h1").textContent} | Candur Advisory`;
+      }
+      for (const button of languageButtons) {
+        button.setAttribute("aria-pressed", String(button.lang === language));
+      }
+    }
+
+    for (const button of languageButtons) {
+      button.addEventListener("click", () => showPolicy(button.lang));
+    }
+    showPolicy("fr");
+    policyLanguage.hidden = false;
+    return;
+  }
+
   const themeToggle = document.querySelector(".theme-toggle");
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
   const themeLabel = themeToggle.querySelector(".theme-label");
