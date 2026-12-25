@@ -168,12 +168,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const experienceOpener = document.querySelector("#experience-opener");
   const experienceDialog = document.querySelector("#experience-details");
+  const testimonials = document.querySelector("#testimonials-details");
+  const canRoute = /^https?:$/.test(location.protocol);
+  // Cloudflare Web Analytics uses path changes for single-page views.
+  const openView = (view) => {
+    if (!canRoute || history.state?.view === view) return;
+    history.pushState({ view, expanded: testimonials.open }, "", view + ".html" + location.search);
+  };
+  const closeView = (view) => {
+    if (history.state?.view === view) history.back();
+  };
+
+  testimonials.addEventListener("toggle", () => {
+    if (testimonials.open) openView("testimonials");
+    else closeView("testimonials");
+  });
   if (experienceOpener && typeof experienceDialog?.showModal === "function") {
     experienceOpener.addEventListener("click", () => {
       experienceDialog.showModal();
       experienceDialog.scrollTop = 0;
+      openView("experience");
     });
-    experienceDialog.addEventListener("close", () => experienceOpener.focus({ preventScroll: true }));
+    experienceDialog.addEventListener("close", () => {
+      if (experienceDialog.open) return;
+      experienceOpener.focus({ preventScroll: true });
+      closeView("experience");
+    });
     experienceOpener.hidden = false;
+  }
+
+  if (!canRoute) return;
+  window.addEventListener("popstate", () => {
+    const view = history.state?.view;
+    // A homepage anchor followed from the expanded testimonials is a normal section.
+    if (!view && location.hash && location.pathname.endsWith("/testimonials.html")) {
+      history.replaceState(null, "", "./" + location.search + location.hash);
+    }
+    if (view === "experience") {
+      if (!experienceDialog.open) experienceDialog.showModal();
+    } else if (experienceDialog.open) experienceDialog.close();
+    testimonials.open = Boolean(history.state?.expanded);
+  });
+
+  // Reloading or sharing a view on GitHub Pages returns via a static entry page.
+  if (location.hash === "#open-experience" || location.hash === "#open-testimonials") {
+    const view = location.hash.slice(6);
+    history.replaceState(null, "", location.pathname + location.search + "#" + view);
+    document.getElementById(view).scrollIntoView({ behavior: "instant" });
+    if (view === "experience") experienceOpener.click();
+    else {
+      testimonials.open = true;
+      openView(view);
+    }
   }
 });
